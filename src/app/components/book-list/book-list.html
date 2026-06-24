@@ -1,0 +1,48 @@
+<section class="collection">
+  <div class="collection-head">
+    <div>
+      <p class="section-label">Catalog</p>
+      <h2>Library Collection</h2>
+      <p class="subtitle">
+        Search by title, author, or category and jump into any book profile.
+      </p>
+    </div>
+
+    <div class="search-box">
+      <input
+        type="text"
+        [value]="query()"
+        (input)="updateQuery($any($event.target).value)"
+        placeholder="Search books, authors, or categories"
+      />
+    </div>
+  </div>
+
+  <div class="books-grid">
+    @for (book of books(); track book.id) {
+      <article class="book-card">
+        <img [src]="book.cover" [alt]="book.title" />
+
+        <div class="book-copy">
+          <span class="category-pill">{{ book.category }}</span>
+          <h3>{{ book.title }}</h3>
+          <p class="author">{{ book.author }}</p>
+          <p class="description">{{ book.description }}</p>
+        </div>
+
+        <div class="book-meta">
+          <span>{{ book.year }}</span>
+          <span [class.borrowed]="book.status === 'Borrowed'">{{ book.status }}</span>
+          <span>{{ book.rating }}/5</span>
+        </div>
+
+        <a class="details-btn" [routerLink]="['/book', book.id]">View Details</a>
+      </article>
+    } @empty {
+      <div class="empty-state">
+        <h3>No books found</h3>
+        <p>Try another search term or add a new book to your collection.</p>
+      </div>
+    }
+  </div>
+</section>

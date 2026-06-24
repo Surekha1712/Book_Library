@@ -1,0 +1,139 @@
+.collection {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.collection-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+}
+
+.section-label {
+  color: #94a3b8;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.collection-head h2 {
+  margin: 0.5rem 0 0.4rem;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+}
+
+.subtitle {
+  color: #cbd5e1;
+}
+
+.search-box {
+  min-width: min(360px, 100%);
+}
+
+.search-box input {
+  width: 100%;
+  padding: 1rem 1.1rem;
+  border-radius: 20px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 42, 0.78);
+  color: #f8fafc;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.3rem;
+}
+
+.book-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 28px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease;
+}
+
+.book-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+.book-card img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 22px;
+}
+
+.book-copy {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.category-pill {
+  justify-self: start;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  background: rgba(251, 191, 36, 0.16);
+  color: #fcd34d;
+}
+
+.author,
+.description {
+  color: #cbd5e1;
+}
+
+.description {
+  line-height: 1.6;
+}
+
+.book-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: #94a3b8;
+  font-size: 0.92rem;
+}
+
+.borrowed {
+  color: #fb7185;
+}
+
+.details-btn {
+  display: inline-flex;
+  justify-content: center;
+  padding: 0.95rem 1rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f59e0b, #fb7185);
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.empty-state {
+  padding: 2rem;
+  border-radius: 28px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px dashed rgba(148, 163, 184, 0.25);
+  text-align: center;
+}
+
+.empty-state p {
+  color: #cbd5e1;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .collection-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box {
+    min-width: 0;
+  }
+}

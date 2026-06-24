@@ -1,0 +1,44 @@
+@if (book(); as selectedBook) {
+  <section class="details-layout">
+    <div class="cover-panel">
+      <img [src]="selectedBook.cover" [alt]="selectedBook.title" />
+    </div>
+
+    <div class="content-panel">
+      <p class="section-label">{{ selectedBook.category }}</p>
+      <h2>{{ selectedBook.title }}</h2>
+      <p class="author">{{ selectedBook.author }}</p>
+      <p class="description">{{ selectedBook.description }}</p>
+
+      <div class="meta-grid">
+        <div>
+          <span>Published</span>
+          <strong>{{ selectedBook.year }}</strong>
+        </div>
+
+        <div>
+          <span>Rating</span>
+          <strong>{{ selectedBook.rating }}/5</strong>
+        </div>
+
+        <div>
+          <span>Status</span>
+          <strong [class.borrowed]="selectedBook.status === 'Borrowed'">
+            {{ selectedBook.status }}
+          </strong>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <a routerLink="/books" class="ghost-btn">Back to Collection</a>
+        <a routerLink="/add-book" class="primary-btn">Add Another Book</a>
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="missing-book">
+    <h2>Book not found</h2>
+    <p>The item you are looking for is not available in this library.</p>
+    <a routerLink="/books">Return to collection</a>
+  </section>
+}

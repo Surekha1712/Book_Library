@@ -1,0 +1,63 @@
+<section class="dashboard">
+  <div class="summary-grid">
+    <article class="summary-card accent-gold">
+      <span>Total Books</span>
+      <h2>{{ stats().total }}</h2>
+      <p>Every story in your personal collection.</p>
+    </article>
+
+    <article class="summary-card accent-teal">
+      <span>Available Now</span>
+      <h2>{{ stats().available }}</h2>
+      <p>Ready to be opened and explored today.</p>
+    </article>
+
+    <article class="summary-card accent-rose">
+      <span>Borrowed</span>
+      <h2>{{ stats().borrowed }}</h2>
+      <p>Currently out with readers or reserved.</p>
+    </article>
+
+    <article class="summary-card accent-indigo">
+      <span>Categories</span>
+      <h2>{{ stats().categories }}</h2>
+      <p>A balanced shelf across topics and moods.</p>
+    </article>
+  </div>
+
+  <div class="dashboard-layout">
+    <article class="story-panel">
+      <p class="section-label">Reading room</p>
+      <h3>Your library is more than storage.</h3>
+      <p>
+        Keep books discoverable, track what is available, and give each title a
+        clean showcase with a modern catalog view.
+      </p>
+
+      <div class="cta-row">
+        <a routerLink="/books" class="primary-btn">Browse Collection</a>
+        <a routerLink="/add-book" class="secondary-btn">Add New Book</a>
+      </div>
+    </article>
+
+    <article class="featured-panel">
+      <div class="panel-head">
+        <p class="section-label">Featured books</p>
+        <a routerLink="/books">View all</a>
+      </div>
+
+      <div class="featured-list">
+        @for (book of featuredBooks(); track book.id) {
+          <a class="featured-item" [routerLink]="['/book', book.id]">
+            <img [src]="book.cover" [alt]="book.title" />
+            <div>
+              <h4>{{ book.title }}</h4>
+              <p>{{ book.author }}</p>
+              <span>{{ book.category }} • {{ book.rating }}/5</span>
+            </div>
+          </a>
+        }
+      </div>
+    </article>
+  </div>
+</section>

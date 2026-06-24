@@ -1,0 +1,17 @@
+<nav class="navbar">
+  <a class="logo" routerLink="/">
+    <span class="logo-mark">BN</span>
+    <span>
+      <strong>BookNest</strong>
+      <small>Library Studio</small>
+    </span>
+  </a>
+
+  <div class="links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Dashboard
+    </a>
+    <a routerLink="/books" routerLinkActive="active">Books</a>
+    <a routerLink="/add-book" routerLinkActive="active">Add Book</a>
+  </div>
+</nav>
